@@ -1,0 +1,152 @@
+# N-Dimensional Arrays
+    - Utiliza Arrays n-dimensionais contendo apenas um tipo de dado em cada, diferente das listas do python.
+
+# Importação
+    - import numpy as np
+        -> np é padrão
+
+# Sintaxe Básica
+    - vetor = np.array([1, 2, 3, 4, 5]) (unidimensional)
+    - matriz = np.array([1, 2, 3], [4, 5, 6]) (bidimensional)
+
+# zeros()
+    - cria um array com apenas zeros. Útil para inicializar um conjunto de variaveis
+    - zeros = np.zeros(5) -> [0, 0, 0, 0, 0]
+
+# ones()
+    - uns = np.ones(2, 2)
+        -> [[1, 1], [1, 1]]
+# arange()
+    - np.arange(inicio, fim(exclusivo), passo)
+        -> sequencia = np.arange(0, 10, 2)
+        => [0, 2, 4, 6, 8]
+# linspace(a, b, c)
+    - a -> iniciio; b -> fiim(inclusivo); c -> quantidade de elementos
+    - np.linspace(0, 2, 5)
+    => [0, 0.5, 1.0, 1.5, 2.0] 5 elementos com distancias iguais entre o anterior e o posterior
+
+# arr.shape
+    - retorna uma tupla com as dimensões do array
+
+# arr.ndim
+    - retorna o número de dimensões
+
+# arr.size
+    - retorna a quantidade de elementos da matriz
+
+# arr.dtype
+    - retorna o tipo de dado da matriz
+
+    -> Todos os 4 são atributos e NÃO metodos
+
+# arr.reshape()
+    - Reorganiza o array alterando seu tamanho
+        -> O array deve ter a mesma quantidade de elementos que o original
+        -> arr = np.array([123]) array 1 x 3 com 3 elementos
+        -> arr.reshape(3, 1) array => [1], [2], [3]
+# arr.reshape(n, -1)
+    - Ele reorganiza o array seguindo a seguinte lógica:
+        1- arr = np.arange(12) cria um array com 12 elementos
+        2- result = arr.reshape(3, -1)
+        3- o reshape faz quant/n ou seja 12/3
+        4 = Resultado será a quantidade de colunas
+        result -> contém um array 3 x 4
+# arr.flatten()
+    - Retorna uma cópia do array achatado em 1D. Modificar o resultado não altera a matriz original.
+
+# arr.ravel()
+    - Retorna uma visão (view) do array original em 1D. É mais rápido na memória, mas alterar o resultado pode alterar o array original!
+
+# Indexação / Acesso
+    - arr[1, 2] => linha 1 coluna 2
+
+# Fatiamento
+    - inicio : fim : passo
+        -> print(vetor[2:6]) => [2, 3, 4, 5] (índice 6 não entra)
+        -> print(vetor[:4]) => [0, 1, 2, 3] (do começo até o índice 3)
+        -> print(vetor[5:]) => [5, 6, 7, 8, 9] (do índice 5 até o final)
+        -> print(vetor[::2]) => # [0, 2, 4, 6, 8] (pega tudo, pulando de 2 em 2)
+    
+    - arr = np.array([10, 20, 30, 40])
+        fatia = arr[0:2] # fatia recebe [10, 20]
+
+        fatia[0] = 999   # Alteramos apenas a variável "fatia"
+
+        print(arr)
+        # Resultado: [999, 20, 30, 40]
+    - Para evitar a alteração do array original, usamos copy()
+
+# Element-wise (Operações Aritméticas)
+    - +, *, -, /, **
+    - Realiza as operações com os itens de mesmo index em cada array
+        => arr1 = np.array([1, 2, 3]) e arr2 = np.array([4, 5, 6])
+        => arr1 + arr2 => [5, 7, 9]
+# Broadcasting
+    - O NumPy transforma aquele número em um vetor para realizar as operações
+        - vetor = np.array([1, 2, 3])
+        - resultado = vetor * 10
+        - O 10 será transformado em [10, 10, 10] e realizará a operação
+        - resultado => [10, 20, 30]
+    
+    - Serve também para Arrays
+        - matriz = np.array([1, 2, 3], [4, 5, 6])
+        - vetor = np.array([10, 20, 30])
+        - matriz + vetor (O vetor será replicaod e somado a segunda linha da matriz)
+        => [[11, 22, 33], [14, 25, 36]]
+
+    - O Boradcasting não serve para todos os arrays, apenas para aqueles cuja as dimensões são compativeis
+
+# Produto Matricial
+    - A multiplicação de matrizes matematicamente falando
+    - @ ou np.dot()
+
+# Funções Essenciais
+    - np.sum() -> Soma todos os elementos da matriz
+    - np.mean() -> retorna a Média de todos os elementos da matriz
+    - np.max() -> Valor Máximo de todos os elementos da matriz
+    - np.min() -> Valor Mínimo de todos os elementos da matriz
+    - np.std() -> Desvio Padrão de todos os elkementos da matriz
+
+    - axis = 0 or 1
+        => npm.sum(notas, axis = 0) (Junta as Linhas em uma só, somando por coluna)
+        => npm.mean(notas, axis = 1) (Junta as Colunas em uma só, tirando a média de cada linha)
+    
+    - np.argmax() e np.argmin()
+        - retornam o index do valor max e min
+
+# NaN
+    - Caso as funções sejam usadas com valores NaN, a resposta será NaN. Para evitar isso, utiliza as versões NaN-safe
+    - .nansum() soma, ignorando o NaN
+    - .nanmean() media
+    - .nanstd() desvio padrão
+    - .nanmin() e nanmax Máx er Min
+
+# Concatenar
+    - .vstack() e .hstack()
+        => Vetical stack e Horizontal stack
+    - A = np.array([[1, 2], [3, 4]])
+    - B = np.array([[5, 6], [7, 8]])
+    - np.vstack((A, B)) => [[1, 2], [3, 4], [5, 6], [7, 8]] Um em cima do outro
+    - np.hstack((A, B)) => [[1, 2, 7, 8], [3, 4, 7, 8]]
+
+    - Parametros devem ser passados em Tuplas ou Listas. (A, B)
+
+# Separação .split()
+    - Separa o array em partes iguais
+    - vetor = np.array([10, 20, 30, 40, 50, 60])
+    - partes = np.split(vetor, 3)
+        => Resultado: [array([10, 20]), array([30, 40]), array([50, 60])]
+
+# Máscaras Booleanas
+    - idades = np.array([15, 22, 17])
+    - mascara = idades >= 18
+        => [False True False]
+    - Aplicar a máscara no array
+    - maiores = idades[mascara] OU maiores = idades[idades >= 18]
+        => [22]
+
+# np.where()
+    - np.where(condição, valor se verdadeiro, valor se falso)
+    - notas = np.array([4.5, 7.0, 8.5, 3.0, 6.5])
+    - resultado = np.where(notas >= 6.0, 'Aprovado', 'Reprovado')
+        => Resultado: ['Reprovado' 'Aprovado' 'Aprovado' 'Reprovado' 'Aprovado']

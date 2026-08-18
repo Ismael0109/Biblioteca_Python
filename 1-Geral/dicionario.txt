@@ -1,0 +1,10 @@
+- É uma Espécie de lista onde os valores são acessados por uma chave.
+
+1- Declaração:
+    === dic = {"chave": "valor"}
+    === exemplo = {"Estado": "RJ", "CEP": 21850020}
+
+2- Acesso aos Valores:
+    === print(exemplo["Estado"])
+    === No temrinal aparecerá: RJ
+

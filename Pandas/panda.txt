@@ -1,0 +1,160 @@
+# Importação
+    - Convencialmente chamado de pd
+        import pandas as pd
+
+# Series
+    - é um array unidimensional
+    - aplica um index para cada valor
+        notas = pd.Series([8.0, 0.5, 9.6, 10.0])
+        print(notas)
+
+        output:
+        0     8.5
+        1     9.0
+        2     7.5
+        3    10.0
+        dtype: float64
+
+# DataFrames
+    - Representa uma tabela, onde cada coluna é uma Series
+    - A forma mais comum de criar um DataFrame é utilizando Dicionários
+        dados_concurso = {
+            'Candidato': ['Ana', 'Bruno', 'Carlos', 'Diana'],
+            'Nota_Objetiva' = [85, 78, 92, 88],
+            'Aprovado': [True, False, True, True]
+        }
+
+        df = pd.DataFrame(dados_concurso)
+        print(df)
+
+        output:
+            i,Candidato,Nota_Objetiva,Aprovado
+            0,Ana,85,True
+            1,Bruno,78,False
+            2,Carlos,92,True
+            3,Diana,88,True
+
+
+# Importação
+    - Para Pegar Valores em tabela de um arquivo CSV, usamos .read_csv()
+    - sep define o tipo de separador do arquivo csv. Por padrão, ele será ','
+        df = pd.read_csv('nome_do_arquivo.csv', sep=';')
+
+# Exportação
+    - Para enviar valores para um arquivo externo csv, usamos .to_csv()
+        df.to_csv('nome_do_arquivo.csv', index = False, sep=';')
+
+# Visualização de Dados
+    - df.head() -> retorna as 5 primeiras linhas a menos que um valor esteja como parametro
+    - df.tail() -> retorna as 5 últimas linhas
+    - df.shape -> retorna a quant de linhas e colunas em uma tupla
+        -> Exemplo: (2, 5)
+    - df.columns -> retorna uma lista contendo os nomes das colunas
+    - df.info() -> Raio x, retorna a quant de linhas e colunas, tipos de dados de cada coluna, nomes, contagem de não nulos.
+    - df.describe() -> Calcula contagem, média, desvio padrão, min e max, quartis
+
+# Seleção
+    - notas = df['Nota']
+        -> retorna a coluna Nota
+
+# loc
+    - df.loc(indice, [nome da coluna])
+        -> retorna um DataFrame com a linha de indice tal, coluna tal
+    - Para Aplicar mais de uma linha, usasse :
+        -> df.loc(0:2, 'Candidato')
+            Resultado: três primeiras linhas, apenas o nome dos candidatos
+    - Para Aplicar mais de uma coluna, usasse uma lista
+        -> df.loc(3, ['Candidato', 'Nota'])
+
+# iloc
+    - df.iloc(indice, indice)
+        -> retorna o DataFrame com a linha e a coluna do índice
+    - Para aplicar mais de uma linha, usasse :
+        -> df.iloc(0:2, -2)
+            Resultado: Retorna as duas últimas colunas e apoenas as duas primeiras linhas, pois iloc não considera o último número(m) do intervalo n:m
+
+# Filtragem
+    - aprovados = df[df['Nota'] > 80]
+        -> retorna o DataFrame com todas as linhas, cujo a coluna Nota seja maior que 80
+    - analistas_aprovados = df[(df['Nota'] > 80) & (df['Cargo'] == 'Analista')]
+    - Para comparações:
+        & = and
+        | = or
+        ~ = not
+
+# Dados Ausentes NaN
+    - df.isna() e df.isnull()
+        -> Retorna um DataFrame substituindo os valores de Válidos e NaN's para False e True Respectivamente
+    - df.isna().sum()
+        -> retorna a quantia de valores True
+
+    - dropna()
+        -> apaga todas as linhas com pelo menos um valor NaN
+        -> Não altera o DataFrame original, a menos se o valor for reatribuido ou o atributo inplace estiver ativo em dropna(inplace=True)
+    
+    - dropna(axis = 1)
+        -> axis = 1 indica que as colunas serão apagadas. Por Padrão, o axis = 0 se refere as linhas
+    
+    - dropna(how = 'all')
+        -> how='all' indica que a linha só será apagada caso TODAS as colunas sejam NaN
+    
+    - dropna(subset=['Coluna'])
+        -> Permite o apagamento da linha apenas quando a coluna tiver o valor NaN
+    
+    - fillna(valor)
+        -> Preenche todos os valores NaN pelo valor passado como parametro
+    
+    - df['Nota'] = df['Nota'].fillna(0)
+        -> Na Coluna Nota, todas as Notas serão substituidas por 0, caso tenham valor NaN
+
+# Agrupamento (groupby)
+    - groupby() agrupa valores com a mesma chave
+        -> df.groupby('Vendedor')['Vendas'].sum()
+            retorna o DataFrame com o nome dos Vendedores e a Soma das vendas de cada Vendedor
+        
+        -> df.groupby(['Região', 'Vendedor'])['Vendas'].mean()
+            retorna as Duas Colunas e ainda a média de Vendas
+        
+# Concatenação (concat)
+            -> df.concat(['df1', 'df2'])
+            -> retorna um DataFrame com a junção dos dataframes, colando um no outro.
+            -> Por padrão, axis = 0 representa a colagem das linhas uma em cima da outra
+            -> axis = 1 represneta as colunas uma ao lado da outra
+
+# Junção (merge)
+    -> É o equivalente a JOIN
+    -> Cruza tabelas baseando-se em uma chave comum
+    -> df_completo = pd.merge(df_funcionario, df_venda, left_on = 'id', right_on = 'id_funcionario')
+    -> Inner Join == how = 'inner' == Não passar como parametro
+
+
+# pivot_table
+    -> reorganiza a tabela
+    -> index = 'dado_em_comum' => index='Candidato'
+    -> columns = 'coluna_onde_seus_dados_serao_colunas' => columns = 'Materia'
+    -> values = 'Coluna com valores númericos que preencherão as células' => values = 'Nota'
+    -> aggfunc = 'funcao_agregacao' => como mean, sum, count (padrão mean)
+
+        Candidato,Materia,Nota
+        Ana,Matemática,9.0
+        Ana,Português,8.5
+        Bruno,Matemática,7.0
+        Bruno,Português,9.5
+
+    Ao Aplicar df_pivot = df.pivot_table(
+        index = 'Candidato',
+        columns = 'Materia',
+        values = 'Nota',
+        aggfunc = 'mean'
+    )
+    Teremos
+        Candidato,Matemática,Português
+        Ana,9.0,8.5
+        Bruno,7.0,9.5
+
+# melt
+    - Despivotar
+    - id_vars = ['Colunas_Identificadoras] = 'Candidato'
+    - value_vars = Colunas que serão transformadas em linhas. Caso não informada, todas as colunas serão transformadas em linhas
+    - var_name = 'Nome_da_Nova_Coluna' => 'Materias'
+    - value_name = 'Nome_da_coluna_de_valores' => 'Nota'

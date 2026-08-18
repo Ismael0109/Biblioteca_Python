@@ -1,0 +1,115 @@
+- upper() = Retorna Todas os Caracteres da String em CAPSLOCK
+    === palavra = "ola pessoa"
+    === palavra_Maiuscula = palavra.upper()
+
+
+- lower() = Retorna Todos os Caracteres da String em Minúsculo.
+    === palavra = "OLA PESSOA"
+    === palavra_Minuscula = palavra.lower()
+
+- capitalize() = Retorna a String com a Primeira Letra Maiúscula e as Outras Minúscula
+    === palavra = "teCLaDo"
+    === palavra2 = palavra.capitalize()
+    === palavra2 tem valor de "Teclado"
+
+- strip() = Retorna a String sem (\n, \p, espaços):
+    === palavra = "Hoje      \n"
+    === palavra2 = palavra.strip()
+    === palavra2 tem valor "Hoje"
+
+- len() = Retorna a Quanitidade (int) de:
+    1- Caracteres de uma String
+        === palavra = "comida"
+        === len(palavra) retorna 6
+
+    2- Itens de uma Lista
+        === lista = ["casa", "cachorro", "carro"]
+        === len(lista) retorna 3
+    
+    3- Itens de um Dicionário
+        === dic = {"Estado": "RJ", "Número": 220}
+        === len(dic) retorna 2
+    
+- append() = Adiciona:
+Uso - .append(valor)
+    1- Item na Lista
+        === lista = ["Carro"]
+        === lista.append("Cachorro")
+        === lista Terá como Valor ["Carro", "Cachorro"]
+
+- insert() :
+    1- Adiciona um Item na Lista em uma Posição Específica
+        === lista = ["Apêndice"]
+        === lista.insert(1, "Intestino Delgado")
+        === O valor de lista será ["Apêndice", "Intestino Delgado"]
+    
+    2- Substitui um Item na Lista em uma Posição Específica
+        === lista = ["Papai", "Vovô"]
+        === lista.insert(0, "Mamãe")
+        === O Valor de Lista será ["Mamãe", "Vovô]
+
+
+- clear():
+    1-  = Limpa a Lista sem apagar sua existência
+        === lista =["11", "22","33"]
+        === lista.clear()
+        === A lista perde todos seus itens, mas ainda existe uma variável {lista}
+
+    2- Limpa o Dicionário sem Apagar sua existência
+        === dic = {"n1": 1, "n2": 2}
+        === dic.clear()
+        === A Variável {dic} é mantoda, mas sem valores
+
+- remove() = Remove o Primeiro Item com o valor Específico na Lista
+    === lista = ["Maçã", "Banana", "Pitaya", "Cereja", "Banana"]
+    === lista.remove("Banana")
+    === O Valor da Lista será ["Maçã", "Pitaya", "Cereja", "Banana"]
+
+- pop() = Remove o Item que ocupa o Espaço do Índice Indicado
+    === lista = ["Maçã", "Banana", "Pitaya", "Cereja", "Banana"]
+    === lista.pop(0)
+    === O Valor da Lista será ["Banana", "Pitaya", "Cereja", "Banana"]
+
+
+- reverse() = Retorna a Lista ao Contrário (o Primeiro item vira o último e vice-versa)
+    === lista = ["Seu", "Meu", "Nosso"]
+    === reverso = lista.reverse()
+    === o Valor de reverso será ["Nosso", "Meu", "Seu"]
+
+- index() = Retorna o índice na loista de um Valor Específico
+    === lista = ["Seu", "Meu", "Nosso"]
+    === indice = lista.index("Nosso")
+    === O Valor de {indice} será 2
+
+- del :
+    1- Deleta O Item da Lista Baseado no Índice
+        === lista = ["Laptop", "Mouse", "Teclado", "Camera"]
+        === del lista[3]
+        === O Valor da Lista será ["Laptop", "Mouse", "Teclado"]
+    
+    2- Deletar a Lista
+        === lista = ["Aspas", "Hashtag"]
+        === del lista
+        === se a Variável {lista} for utilizada, haverá erro, pois ela foi apagada.
+
+- update():
+    1- Atualiza o valor de uma chave específica no Dicionário
+        === dic = {"n1": 1, "n2": 2}
+        === dic.update({"n1": 34})
+        === O valor de dic["n1"] será 34
+    1.1 - Atualizar mais de um valor
+        === dic.update({"n1": 23, "n2": 45})
+
+
+- random.randint():
+    1- Retorna um Número Inteiro Aleatório Dentro do Intervalo:
+        === import random
+        === n1 = random.randint(1, 20)
+        === o Valor de n1 é um número entre 1 e 20, incluindo eles.
+
+- time.sleep() = Espera um tempo para seguir para próxima linha
+    === import time
+    === for x in range(1, 11):
+    ===     print(x)
+    ===     time.sleep(1)
+    === Printa x a cada 1 segundo

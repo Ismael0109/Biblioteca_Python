@@ -1,0 +1,17 @@
+- with open():
+    1- Arquivos de Texto
+        - Leitura
+            === with open("arquivo.txt", "r", encoding="utf-8") as arquivo:
+            "r" -> Indica que haverá uma leitura do arwuivo (read)
+            encoding="utf-8" -> Permite a leitura de acentos gráficos
+            as arquivo -> Cria a variável {arquivo} e guarda nela o arquivo de texto
+
+        - Exemplo Acessando Dados de cada Linha e Guardando numa Lista
+            === with open("arquivo.txt", "r", encoding="utf-8") as arquivo:
+            ===    linhas = []
+            ===    for linha in arquivo:
+            ===        linha_formatada = linha.strip()
+            ===        linhas.append(linha_formatada)
+            === Dessa forma {linhas} será uma lista, ond ecada item é uma linha do rquivo de texto
+
+        

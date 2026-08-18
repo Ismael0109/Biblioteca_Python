@@ -1,0 +1,151 @@
+# Matplotlib
+    - Criação de Gráficos
+
+# Código C1
+- Importação
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+- Criação dos eixos x e y
+    x = np.linspace(0, 10, 100) -> os espaços que aparecerão no gráfico
+    y = np.sin(x) # Seno de x -> A Função do Gráfico
+
+# 1. Criamos a Figura (fig) e o Gráfico (ax) simultaneamente
+    fig, ax = plt.subplots()
+
+
+# 2. Chamamos os métodos a partir do objeto 'ax' (o gráfico)
+    ax.plot(x, y, color='blue', label='Seno(x)')
+
+    # 3. Customizações na Orientação a Objetos usam o prefixo 'set_'
+    ax.set_title("Gráfico Orientado a Objetos")
+    ax.set_xlabel("Valores de X")
+    ax.set_ylabel("Seno de X")
+    ax.legend() # Mostra a legenda definida no ax.plot
+
+    # 4. Exibe a figura
+    plt.show()
+
+
+# Methodos
+    - ax.set_title() -> Seta o Tíyulo
+    - ax.set_xlabel() -> Seta o label do eixo X
+    - ax.set_ylabel() -> seta o label do eixo y
+    - ax.legends() -> Mostra a legenda definida mo atributo label
+    - ax.legends(loc = '') -> define o local onde a legenda aparecerá
+
+    - ax.set_xlim(a, b) -> Restringe o eixo x apenas de a até B
+
+    - ax.set_ylim(a, b) -> Restringe o eixo y apenas de a até B
+
+    - ax.set_xticks([list]) -> Marca o eixo x apenas nos números presentes na lista
+
+    - ax.set_yticks([list]) -> Marca o eixo y apenas nos números presentes na lista
+
+    - ax.set_xticklabels() or y -> Permite a mudança dos números pelas labels, como 1, 2, 3 para jan, fev e mar
+
+    ax.text(x, y, "Mensagem") -> Insere um texto cru na coordenada(x,y)
+
+    ax.annotate('Mensagem',
+        xy = (x, y) -> coordenada na qual a seta irá apontar
+        xytext = (x, y) -> coordenada na qual o texto estará
+        arrowprops = dict(facecolor='black', shrink = 0.05) -> Configurações da seta
+    )
+# Gráfico de Linhas
+    - ax.plot()
+        Parametros
+        - x e y
+        - color ='Cor da linha do gráfico'
+        - linestyle = 'estilo da linha'
+            1- '--' -> Linha Tracejada
+            2 - '-' -> Linha Contínua
+            3 - ':' -> Linha Pontilhada
+            4 - '-.' -> Linha tracejada/Pontilhada utilizando - . - .
+        
+        - marker -> marcações para os pontos indicados pela variavel x
+            1 - 'o' -> Círculo Preenchido
+            2 - 's' -> Square (Quadrados Preenchidos)
+            3 - '^' -> Triângulo Preenchido
+            4 - '.' -> Ponto
+            5 - Entre outros
+        
+        - linewidth - Espessura da linha
+
+        ax.plot(x, y, 'ro--') -> [color][marker][linestyle]
+
+
+
+# Gráfico de Barras
+    - ax.bar() -> Barras Verticais
+    - ax.barh() -> Barras Horizontais
+
+    categorias = ['A', 'B', 'C', 'D']
+    valores = [15, 30, 45, 10]
+
+    ax.bar(categorias, valores, color = 'blue')
+
+# Gráfico de Dispersão
+    - ax.scatter() -> Serve para comparar o crescimento de variáveis com relação a outra
+
+    # Exemplo, a correlação entre horas estudadas e a nota tirada
+    
+    horas_estudo = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    notas_exame = [45, 50, 62, 60, 75, 78, 81, 85, 98, 95]
+
+    plt.scatter(horas_estudo, notas_exame, c='blue', s=100, alpha=0.7)
+
+    - c -> color
+    - s -> size (tamanho dos círculos)
+    - alpha -> transparência (valor máximo 1.0)
+
+    - Tanto c quanto s aceitam listas como parametro permitindo a aplicação de cores e tamanhos diferentes a cada círculo
+
+# Histograma
+    - ax.hist()
+    
+    - bins = quant de colunas
+    - edgecolor = cor de contorno
+
+
+# Mais de um gráfico na mesma figure
+    # Criando uma grade com 2 linhas e 2 colunas
+    fig, axes = plt.subplots(nrows=2, ncols=2, figsize=(8, 6))
+
+    # 'axes' agora é uma matriz NumPy 2x2. Acessamos cada gráfico por índices:
+    axes[0, 0].plot(x, x, color='blue')       # Linha 0, Coluna 0 (Topo-Esquerda)
+    axes[0, 0].set_title("Linear")
+
+    axes[0, 1].plot(x, x**2, color='red')     # Linha 0, Coluna 1 (Topo-Direita)
+    axes[0, 1].set_title("Quadrático")
+
+    axes[1, 0].plot(x, x**3, color='green')   # Linha 1, Coluna 0 (Base-Esquerda)
+    axes[1, 1].plot(x, np.sqrt(x), color='k') # Linha 1, Coluna 1 (Base-Direita)
+
+    # Ajusta o espaçamento automaticamente para os textos não se sobreporem
+    plt.tight_layout()
+    plt.show()
+
+# Conexão com PANDAS
+
+    import pandas as pd
+    import matplotlib.pyplot as plt
+
+    # Criando um DataFrame de exemplo
+    dados = {
+        'Vendas_A': [10, 15, 14, 20],
+        'Vendas_B': [5, 12, 18, 25]
+    }
+    df = pd.DataFrame(dados, index=['Jan', 'Fev', 'Mar', 'Abr'])
+
+    # Plotagem direta via Pandas
+    df.plot()
+    plt.title("Vendas por Mês")
+    plt.show()
+
+    - Transformação em outros Gráficos
+    => df.plot.bar()
+    => df.plot.scatter(x='Col1', y='Col2')
+    => df.plot.hist()
+
+    => df.plot(kind='bar')
+    => df.plot(kind='scatter', x='Col1', y='Col2')
